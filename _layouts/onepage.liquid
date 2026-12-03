@@ -62,6 +62,16 @@
       ul.rows li { display: flex; gap: 1.5rem; padding: 0.35rem 0; }
       ul.rows .when { color: var(--muted); font-weight: 600; flex: 0 0 7rem; font-variant-numeric: tabular-nums; }
       ul.rows .what p { margin: 0; display: inline; }
+      ul.rows .what ul { margin: 0; padding-left: 1.1rem; list-style: disc; }
+      ul.rows .what li { display: list-item; padding: 0; }
+
+      details.older { margin-top: 0.35rem; }
+      details.older summary { cursor: pointer; color: var(--fg); font-weight: 400; font-size: 0.9rem; padding: 0.35rem 0; list-style: none; }
+      details.older summary span { text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: 3px; text-decoration-thickness: 2px; }
+      details.older summary::-webkit-details-marker { display: none; }
+      details.older summary::before { content: "▸"; display: inline-block; width: 1rem; }
+      details.older[open] summary::before { content: "▾"; }
+      details.older summary:hover { color: var(--hover); }
 
       ol.bibliography { list-style: none; margin: 0; padding: 0; }
       ol.bibliography li { margin-bottom: 1.25rem; }
@@ -106,15 +116,34 @@
 
       <section id="news">
         <h2>News</h2>
+        {% comment %} Items before this year go under the collapsible "Older" heading {% endcomment %}
+        {% assign older_before = 2024 %}
+        {% assign news = site.news | reverse %}
         <ul class="rows">
-          {% assign news = site.news | reverse %}
           {% for item in news %}
+            {% assign y = item.date | date: '%Y' | plus: 0 %}
+            {% if y >= older_before %}
             <li>
               <span class="when">{{ item.date | date: '%b %Y' }}</span>
               <span class="what">{{ item.content | remove: '<p>' | remove: '</p>' | strip }}</span>
             </li>
+            {% endif %}
           {% endfor %}
         </ul>
+        <details class="older">
+          <summary><span>Older</span></summary>
+          <ul class="rows">
+            {% for item in news %}
+              {% assign y = item.date | date: '%Y' | plus: 0 %}
+              {% if y < older_before %}
+              <li>
+                <span class="when">{{ item.date | date: '%b %Y' }}</span>
+                <span class="what">{{ item.content | remove: '<p>' | remove: '</p>' | strip }}</span>
+              </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        </details>
       </section>
 
       <section id="publications">
@@ -128,7 +157,7 @@
           {% for row in site.data.timeline %}
             <li>
               <span class="when">{{ row.year }}</span>
-              <span class="what">{{ row.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
+              <div class="what">{{ row.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div>
             </li>
           {% endfor %}
         </ul>

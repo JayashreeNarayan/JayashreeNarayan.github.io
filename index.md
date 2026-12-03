@@ -1,7 +1,7 @@
 ---
 layout: onepage
 permalink: /
-subtitle: PhD student, <a href="https://www.fu-berlin.de/en/">FU Berlin</a> | Theoretical Physics
+subtitle: PhD student, <a href="https://www.fu-berlin.de/en/">FU Berlin</a> | ML for Materials
 profile:
   image: profile_square.jpg
 ---
